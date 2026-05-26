@@ -1,0 +1,12 @@
+timestamp,signal,entry_price,rsi,ema50,ema200,atr,stop_loss,take_profit,session,trend
+2026-05-22 19:49 UTC,NO TRADE,4511.0,49.45,4523.92,4571.18,18.26,-,-,New York,Bearish
+2026-05-22 19:52 UTC,NO TRADE,4511.6,36.15,4523.95,4571.19,18.26,-,-,New York,Bearish 📉,Bearish 📉
+2026-05-22 19:54 UTC,NO TRADE,4511.9,36.88,4523.94,4571.19,18.26,-,-,New York,Bearish 📉,Bearish 📉
+2026-05-25 17:14 UTC,NO TRADE,4575.17,70.9,4540.16,4539.75,9.79,-,-,New York,Bullish 📈,Bullish 📈
+2026-05-25 17:15 UTC,NO TRADE,4577.04,74.65,4540.24,4539.76,9.88,-,-,New York,Bullish 📈,Bullish 📈
+2026-05-25 18:16 UTC,NO TRADE,4569.63,38.74,4540.94,4539.94,10.64,-,-,New York,Bullish 📈,Bullish 📈
+2026-05-25 19:19 UTC,NO TRADE,4571.21,62.71,4542.19,4540.27,9.71,-,-,New York,Bullish 📈,Bullish 📈
+2026-05-25 19:32 UTC,NO TRADE,4571.21,62.71,4542.19,4540.27,9.71,-,-,New York,Bullish 📈,Bullish 📈
+2026-05-25 19:41 UTC,NO TRADE,4571.21,62.71,4542.19,4540.27,9.71,-,-,New York,Bullish 📈,Bullish 📈
+2026-05-25 21:24 UTC,NO TRADE,4571.21,62.71,4542.19,4540.27,9.71,-,-,New York,Bullish 📈,Bullish 📈
+2026-05-25 21:30 UTC,NO TRADE,4571.21,62.71,4542.19,4540.27,9.71,-,-,New York,Bullish 📈,Bullish 📈

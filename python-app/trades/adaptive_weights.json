@@ -1,0 +1,32 @@
+{
+  "updated_at": "2026-05-24 19:42:45 UTC",
+  "strategies": {
+    "trend_following": {
+      "ema": 0.6,
+      "total": 1,
+      "wins": 1,
+      "last_result": "W",
+      "reliable": false
+    },
+    "mean_reversion": {
+      "ema": 0.4,
+      "total": 1,
+      "wins": 0,
+      "last_result": "L",
+      "reliable": false
+    },
+    "breakout_momentum": {
+      "ema": 0.5,
+      "total": 0,
+      "wins": 0,
+      "last_result": null,
+      "reliable": false
+    }
+  },
+  "weights": {
+    "trend_following": 36.7,
+    "mean_reversion": 30.1,
+    "breakout_momentum": 33.2
+  },
+  "note": "Weights are percentages. Min 10%, max 90% per strategy."
+}

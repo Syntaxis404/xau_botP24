@@ -1,0 +1,37 @@
+{
+  "status": "stopped",
+  "startup_phase": "RUNNING",
+  "startup_error": null,
+  "startup_traceback": null,
+  "startup_log": [],
+  "start_time": "2026-05-24 21:56:05 UTC",
+  "start_timestamp": 1779659765.871219,
+  "stop_timestamp": 1779659787.678173,
+  "restart_count": 1,
+  "total_crashes": 0,
+  "last_crash_at": null,
+  "last_crash_reason": null,
+  "consecutive_failures": 0,
+  "last_healthy_at": "2026-05-24 21:56:07 UTC",
+  "last_cycle_at": "2026-05-24 21:56:07 UTC",
+  "paused_at": null,
+  "recovery_events": [
+    {
+      "timestamp": "2026-05-24 21:56:05 UTC",
+      "type": "STARTUP",
+      "message": "Bot started (run #1)"
+    },
+    {
+      "timestamp": "2026-05-24 21:56:27 UTC",
+      "type": "SHUTDOWN",
+      "message": "Bot stopped cleanly"
+    }
+  ],
+  "health_checks": [
+    {
+      "time": "2026-05-24 21:56:07 UTC",
+      "status": "ok",
+      "note": "cycle OK"
+    }
+  ]
+}

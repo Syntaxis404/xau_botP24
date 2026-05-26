@@ -1,0 +1,21 @@
+{
+  "updated_at": "2026-05-24 19:42:45 UTC",
+  "total_records": 1,
+  "buckets": {
+    "70-79": {
+      "label": "70-79",
+      "midpoint": 75.0,
+      "count": 1,
+      "wins": 1,
+      "ema_win_rate": 1.0,
+      "actual_win_rate": 1.0,
+      "predicted_win_rate": 0.75,
+      "calibration_error": -0.25,
+      "adjustment": 20.0,
+      "reliable": false
+    }
+  },
+  "overall_error": null,
+  "brier_score": null,
+  "recommendation": null
+}

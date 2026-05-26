@@ -1,0 +1,92 @@
+{
+  "events": [
+    {
+      "id": "1779670258687-zkl0",
+      "ts": "2026-05-25T00:50:58.687Z",
+      "type": "bot_start",
+      "label": "Bot started",
+      "detail": "Started via dashboard",
+      "severity": "success"
+    },
+    {
+      "id": "1779665035330-zuit",
+      "ts": "2026-05-24T23:23:55.330Z",
+      "type": "bot_start",
+      "label": "Bot started",
+      "detail": "Started via dashboard",
+      "severity": "success"
+    },
+    {
+      "id": "1779660363551-s1ka",
+      "ts": "2026-05-24T22:06:03.551Z",
+      "type": "bot_start",
+      "label": "Bot started",
+      "detail": "Started via dashboard",
+      "severity": "success"
+    },
+    {
+      "id": "1779658974155-ukwj",
+      "ts": "2026-05-24T21:42:54.155Z",
+      "type": "bot_start",
+      "label": "Bot started",
+      "detail": "Started via dashboard",
+      "severity": "success"
+    },
+    {
+      "id": "1779658894739-767x",
+      "ts": "2026-05-24T21:41:34.739Z",
+      "type": "emergency_stop",
+      "label": "Emergency stop",
+      "detail": "Emergency stop triggered from dashboard",
+      "severity": "error"
+    },
+    {
+      "id": "1779658321340-j6g8",
+      "ts": "2026-05-24T21:32:01.340Z",
+      "type": "bot_start",
+      "label": "Bot started",
+      "detail": "Started via dashboard",
+      "severity": "success"
+    },
+    {
+      "id": "1779654706870-xgti",
+      "ts": "2026-05-24T20:31:46.870Z",
+      "type": "risk_config_update",
+      "label": "Risk config updated",
+      "detail": "Updated: daily_loss_limit_usd, max_trades_per_day, max_consecutive_losses, max_spread_points, session_protect_enable",
+      "severity": "info"
+    },
+    {
+      "id": "1779654705578-xi8e",
+      "ts": "2026-05-24T20:31:45.578Z",
+      "type": "risk_config_update",
+      "label": "Risk config updated",
+      "detail": "Updated: daily_loss_limit_usd, max_trades_per_day, max_consecutive_losses, max_spread_points, session_protect_enable",
+      "severity": "info"
+    },
+    {
+      "id": "1779654703983-3oks",
+      "ts": "2026-05-24T20:31:43.983Z",
+      "type": "risk_config_update",
+      "label": "Risk config updated",
+      "detail": "Updated: daily_loss_limit_usd, max_trades_per_day, max_consecutive_losses, max_spread_points, session_protect_enable",
+      "severity": "info"
+    },
+    {
+      "id": "1779654702541-01wm",
+      "ts": "2026-05-24T20:31:42.541Z",
+      "type": "risk_config_update",
+      "label": "Risk config updated",
+      "detail": "Updated: daily_loss_limit_usd, max_trades_per_day, max_consecutive_losses, max_spread_points, session_protect_enable",
+      "severity": "info"
+    },
+    {
+      "id": "1779654699883-a9yb",
+      "ts": "2026-05-24T20:31:39.883Z",
+      "type": "risk_config_update",
+      "label": "Risk config updated",
+      "detail": "Updated: daily_loss_limit_usd, max_trades_per_day, max_consecutive_losses, max_spread_points, session_protect_enable",
+      "severity": "info"
+    }
+  ]
+}

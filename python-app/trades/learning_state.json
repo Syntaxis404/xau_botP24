@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-05-24 19:42:45 UTC",
+  "total_analyzed": 1,
+  "sufficient_data": false,
+  "patterns": {},
+  "insights": [
+    "\u2139\ufe0f Only 1 closed trades available. Need 15 for reliable learning. Keep trading!"
+  ],
+  "filter_suggestions": {},
+  "weight_signals": {},
+  "regime_strategy_map": {},
+  "best_hours": [],
+  "worst_conditions": [],
+  "risk_patterns": {}
+}

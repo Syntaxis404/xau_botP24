@@ -1,0 +1,13 @@
+[
+  {
+    "ts": "2026-05-24T21:56:07Z",
+    "ts_epoch": 1779659767.666361,
+    "event_type": "risk_blocked",
+    "level": "warning",
+    "title": "Risk protection active",
+    "detail": "Market closed (weekend)",
+    "data": {
+      "reason": "Market closed (weekend)"
+    }
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "updated_at": "2026-05-24 19:42:45 UTC",
+  "total_graded": 1,
+  "distribution": {
+    "A+": 1,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0
+  },
+  "avg_points": 90.7,
+  "recent": [
+    {
+      "grade": "A+",
+      "points": 90.7,
+      "ts": "2026-05-24T19:42:45Z",
+      "strategy": "trend_following",
+      "session": "London",
+      "result": "WIN"
+    }
+  ]
+}

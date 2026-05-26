@@ -1,0 +1,12 @@
+{
+  "bot_alive": true,
+  "watchdog_alive": true,
+  "mt5_alive": true,
+  "bridge_alive": true,
+  "telegram_alive": true,
+  "engine_alive": true,
+  "safe_mode": false,
+  "cycle_count": 22,
+  "uptime_seconds": 25628,
+  "last_heartbeat": "2026-05-25T01:05:02Z"
+}

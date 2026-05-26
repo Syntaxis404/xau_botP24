@@ -1,0 +1,98 @@
+[
+  {
+    "id": "20260525_194152_7097",
+    "timestamp": "2026-05-25T19:41:52.709796+00:00",
+    "signal": "NO TRADE",
+    "strategy": "Breakout Momentum",
+    "score": 40,
+    "grade": "Medium Quality",
+    "entry_price": 4571.21,
+    "sl": null,
+    "tp": null,
+    "sl_distance": 14.57,
+    "tp_distance": 24.28,
+    "rr_ratio": 1.67,
+    "regime": "Ranging",
+    "session": "New York",
+    "volatility": "High",
+    "danger_level": "DANGER",
+    "warnings": [
+      "\ud83d\udd04 Ranging trap \u2014 12-bar band 3.49 < ATR\u00d71.5 (14.57). Whipsaw risk is high.",
+      "\u26a1 Elevated volatility \u2014 ATR ratio 2.06\u00d7. Widen stops or wait for stabilisation."
+    ],
+    "lot_sizes": {
+      "conservative": 0.01,
+      "moderate": 0.01,
+      "aggressive": 0.01
+    },
+    "outcome": "pending",
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "duration_min": null
+  },
+  {
+    "id": "20260525_212400_9088",
+    "timestamp": "2026-05-25T21:24:00.908892+00:00",
+    "signal": "NO TRADE",
+    "strategy": "Breakout Momentum",
+    "score": 40,
+    "grade": "Medium Quality",
+    "entry_price": 4571.21,
+    "sl": null,
+    "tp": null,
+    "sl_distance": 14.57,
+    "tp_distance": 24.28,
+    "rr_ratio": 1.67,
+    "regime": "Ranging",
+    "session": "New York",
+    "volatility": "High",
+    "danger_level": "DANGER",
+    "warnings": [
+      "\ud83d\udd04 Ranging trap \u2014 12-bar band 3.49 < ATR\u00d71.5 (14.57). Whipsaw risk is high.",
+      "\u26a1 Elevated volatility \u2014 ATR ratio 2.06\u00d7. Widen stops or wait for stabilisation."
+    ],
+    "lot_sizes": {
+      "conservative": 0.01,
+      "moderate": 0.01,
+      "aggressive": 0.01
+    },
+    "outcome": "pending",
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "duration_min": null
+  },
+  {
+    "id": "20260525_213057_9744",
+    "timestamp": "2026-05-25T21:30:57.974419+00:00",
+    "signal": "NO TRADE",
+    "strategy": "Breakout Momentum",
+    "score": 40,
+    "grade": "Medium Quality",
+    "entry_price": 4571.21,
+    "sl": null,
+    "tp": null,
+    "sl_distance": 14.57,
+    "tp_distance": 24.28,
+    "rr_ratio": 1.67,
+    "regime": "Ranging",
+    "session": "New York",
+    "volatility": "High",
+    "danger_level": "DANGER",
+    "warnings": [
+      "\ud83d\udd04 Ranging trap \u2014 12-bar band 3.49 < ATR\u00d71.5 (14.57). Whipsaw risk is high.",
+      "\u26a1 Elevated volatility \u2014 ATR ratio 2.06\u00d7. Widen stops or wait for stabilisation."
+    ],
+    "lot_sizes": {
+      "conservative": 0.01,
+      "moderate": 0.01,
+      "aggressive": 0.01
+    },
+    "outcome": "pending",
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "duration_min": null
+  }
+]

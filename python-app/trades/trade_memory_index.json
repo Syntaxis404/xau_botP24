@@ -1,0 +1,51 @@
+{
+  "updated_at": "2026-05-24 19:42:45 UTC",
+  "total_closed": 1,
+  "total_open": 0,
+  "wins": 1,
+  "losses": 0,
+  "win_rate": 100.0,
+  "total_pnl_usd": 14.85,
+  "avg_win_usd": 14.85,
+  "avg_loss_usd": 0,
+  "profit_factor": null,
+  "by_session": {
+    "London": {
+      "total": 1,
+      "wins": 1,
+      "win_rate": 100.0
+    }
+  },
+  "by_strategy": {
+    "trend_following": {
+      "total": 1,
+      "wins": 1,
+      "pnl_usd": 14.85,
+      "win_rate": 100.0
+    }
+  },
+  "by_regime": {
+    "Trending Up": {
+      "total": 1,
+      "wins": 1,
+      "win_rate": 100.0
+    }
+  },
+  "by_score": {
+    "70-79": {
+      "total": 1,
+      "wins": 1,
+      "win_rate": 100.0
+    }
+  },
+  "by_hour": {
+    "19": {
+      "total": 1,
+      "wins": 1,
+      "win_rate": 100.0
+    }
+  },
+  "grade_dist": {
+    "A+": 1
+  }
+}

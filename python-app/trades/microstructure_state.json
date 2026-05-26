@@ -1,0 +1,97 @@
+{
+  "enabled": true,
+  "hard_block": false,
+  "block_reason": "",
+  "env_score": 35.0,
+  "env_grade": "POOR",
+  "env_grade_color": "red",
+  "safety_mode": {
+    "min_env_score": 35,
+    "max_trades_mult": 1.0,
+    "lot_mult": 1.0,
+    "min_confidence": 55,
+    "description": "NORMAL MODE \u2014 Balanced risk/reward",
+    "mode": "NORMAL",
+    "requested": "NORMAL",
+    "auto_tuned": false
+  },
+  "min_confidence": 55,
+  "warnings": [
+    "\ud83e\udea4 WICK TRAP \u2014 bullish reversal after downward excursion"
+  ],
+  "warning_count": 1,
+  "spread_baseline": 2.5,
+  "timestamp_utc": "2024-01-01 14:00 UTC",
+  "details": {
+    "open_protect": {
+      "active": false,
+      "elapsed_minutes": 0.0,
+      "remaining_minutes": 0.0,
+      "confidence_boost": 0,
+      "max_spread_mult": null,
+      "weekday": 6,
+      "description": "Open protection inactive"
+    },
+    "spread_anomaly": {
+      "anomaly": false,
+      "explosion": false,
+      "spike_rate": false,
+      "current_spread": 2.5,
+      "baseline": null,
+      "ratio": null,
+      "rate_of_change": null,
+      "description": "Spread normal",
+      "score_penalty": 0
+    },
+    "liquidity_sweep": {
+      "sweep_detected": false,
+      "manipulation_risk": "ELEVATED",
+      "wick_ratio": 12.18,
+      "description": "Elevated manipulation risk \u2014 1 spike candle (wick/body 12.2\u00d7)",
+      "score_penalty": 15,
+      "candles_checked": 3
+    },
+    "false_breakout": {
+      "trap_detected": true,
+      "confirmation_score": 30,
+      "consecutive_closes": -2,
+      "description": "WICK TRAP \u2014 bullish reversal after downward excursion",
+      "score_penalty": 25
+    },
+    "volatility_shock": {
+      "shock_detected": false,
+      "gap_detected": true,
+      "atr_ratio": 0.17,
+      "gap_pct": 1.086,
+      "stabilizing": false,
+      "description": "GAP DETECTED \u2014 1.09% open gap",
+      "score_penalty": 25,
+      "aggressiveness_reduction": 0
+    },
+    "session_intel": {
+      "session_type": "NEW_YORK",
+      "liquidity_quality": "HIGH",
+      "in_transition": false,
+      "confidence_adjust": 0,
+      "risk_multiplier": 1.0,
+      "score_bonus": 0,
+      "score_penalty": 0,
+      "description": "NEW_YORK  \u2014 Liquidity: HIGH"
+    },
+    "env_score": {
+      "score": 35.0,
+      "grade": "POOR",
+      "grade_color": "red",
+      "penalties": {
+        "spread_anomaly": 0,
+        "liquidity_sweep": 15,
+        "false_breakout": 25,
+        "volatility_shock": 25,
+        "session_quality": 0,
+        "open_protection": 0
+      },
+      "total_penalty": 65,
+      "bonus": 0
+    }
+  }
+}

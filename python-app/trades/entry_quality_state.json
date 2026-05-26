@@ -1,0 +1,144 @@
+{
+  "enabled": true,
+  "signal": "BUY",
+  "score": 40.8,
+  "tier": "NORMAL",
+  "tier_label": "Normal",
+  "tier_color": "amber",
+  "hard_block": false,
+  "lot_boost": 1.0,
+  "explanation": "Normal entry approved (score 41/100) \u2014 Strong trend \u2014 EMA sep 0.84%",
+  "block_reasons": [
+    "1H trend OPPOSING signal",
+    "15M trend OPPOSING signal",
+    "RSI overbought 78.5 \u2014 risky BUY"
+  ],
+  "accept_reasons": [
+    "Strong trend \u2014 EMA sep 0.84%"
+  ],
+  "factors": {
+    "htf_trend": {
+      "score": 0.0,
+      "detail": "1H trend OPPOSING signal",
+      "weight": 8.0,
+      "label": "HTF Trend (1H)",
+      "contribution": 0.0
+    },
+    "mtf_trend": {
+      "score": 0.0,
+      "detail": "15M trend OPPOSING signal",
+      "weight": 7.0,
+      "label": "MTF Trend (15M)",
+      "contribution": 0.0
+    },
+    "micro_confirm": {
+      "score": 50.0,
+      "detail": "Filter data unavailable",
+      "weight": 7.0,
+      "label": "M1/M5 Confirmation",
+      "contribution": 3.5
+    },
+    "ema_strength": {
+      "score": 100.0,
+      "detail": "Strong trend \u2014 EMA sep 0.84%",
+      "weight": 6.0,
+      "label": "EMA Strength",
+      "contribution": 6.0
+    },
+    "rsi_health": {
+      "score": 10.0,
+      "detail": "RSI overbought 78.5 \u2014 risky BUY",
+      "weight": 8.0,
+      "label": "RSI Health",
+      "contribution": 0.8
+    },
+    "atr_volatility": {
+      "score": 20.0,
+      "detail": "SHOCK volatility \u2014 ATR \u00d72.5 (too wide SL)",
+      "weight": 6.0,
+      "label": "ATR / Volatility",
+      "contribution": 1.2
+    },
+    "spread_quality": {
+      "score": 10.0,
+      "detail": "Abnormal spread 9.0pt (\u00d74.50)",
+      "weight": 6.0,
+      "label": "Spread Quality",
+      "contribution": 0.6
+    },
+    "risk_safety": {
+      "score": 30.0,
+      "detail": "Loss streak \u00d73, Daily loss \u22125.0%",
+      "weight": 5.0,
+      "label": "Risk Headroom",
+      "contribution": 1.5
+    },
+    "anti_manipulation": {
+      "score": 70.0,
+      "detail": "Microstructure data unavailable",
+      "weight": 10.0,
+      "label": "Anti-Manipulation",
+      "contribution": 7.0
+    },
+    "breakout_integrity": {
+      "score": 70.0,
+      "detail": "No microstructure data",
+      "weight": 5.0,
+      "label": "Breakout Integrity",
+      "contribution": 3.5
+    },
+    "session_quality": {
+      "score": 45.0,
+      "detail": "Asia \u2014 lower XAUUSD liquidity",
+      "weight": 6.0,
+      "label": "Session Quality",
+      "contribution": 2.7
+    },
+    "momentum": {
+      "score": 43.0,
+      "detail": "BUY momentum RSI 78.5",
+      "weight": 4.0,
+      "label": "Momentum",
+      "contribution": 1.72
+    },
+    "confluences": {
+      "score": 42.9,
+      "detail": "3/7 confluences (Signal filter, AI approval, Micro clean)",
+      "weight": 6.0,
+      "label": "Confluences",
+      "contribution": 2.57
+    },
+    "ai_probability": {
+      "score": 65.0,
+      "detail": "AI result unavailable",
+      "weight": 9.0,
+      "label": "AI Probability",
+      "contribution": 5.85
+    },
+    "historical_quality": {
+      "score": 55.0,
+      "detail": "Historical proxy: setup 50/100 in Ranging",
+      "weight": 7.0,
+      "label": "Historical Quality",
+      "contribution": 3.85
+    }
+  },
+  "weights_used": {
+    "htf_trend": 8.0,
+    "mtf_trend": 7.0,
+    "micro_confirm": 7.0,
+    "ema_strength": 6.0,
+    "rsi_health": 8.0,
+    "atr_volatility": 6.0,
+    "spread_quality": 6.0,
+    "risk_safety": 5.0,
+    "anti_manipulation": 10.0,
+    "breakout_integrity": 5.0,
+    "session_quality": 6.0,
+    "momentum": 4.0,
+    "confluences": 6.0,
+    "ai_probability": 9.0,
+    "historical_quality": 7.0
+  },
+  "timestamp_utc": "2026-05-24 20:53 UTC"
+}
