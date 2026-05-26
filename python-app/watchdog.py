@@ -175,11 +175,14 @@ def _write_crash_raw(phase: str, exc: Exception, tb: str) -> None:
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 
-CYCLE_SECONDS      = int(os.getenv("CYCLE_SECONDS", "300"))
-RETRY_DELAY        = int(os.getenv("RETRY_DELAY",   "30"))
-PAUSE_POLL_SECONDS = 30
-MAX_RETRIES_WARN   = 5
-CRITICAL_THRESHOLD = 10
+CYCLE_SECONDS         = int(os.getenv("CYCLE_SECONDS",          "300"))
+RETRY_DELAY           = int(os.getenv("RETRY_DELAY",            "30"))
+PAUSE_POLL_SECONDS    = 30
+MAX_RETRIES_WARN      = 5
+CRITICAL_THRESHOLD    = 10
+# Interval (seconds) between "✅ Bot alive" Telegram heartbeat messages.
+# Default: every 60 minutes. Set to 0 to disable.
+HEARTBEAT_TG_INTERVAL = int(os.getenv("HEARTBEAT_TG_INTERVAL", "3600"))
 
 # ── Shutdown flag ──────────────────────────────────────────────────────────────
 
@@ -246,6 +249,79 @@ def _sleep_with_heartbeat(seconds: float, get_cmd_fn, monitor_obj) -> None:
                 cmd = "running"
             if cmd != "running":
                 break
+
+
+# ── Telegram heartbeat builder ────────────────────────────────────────────────
+
+def _build_tg_heartbeat(runtime: dict, format_uptime_fn) -> str:
+    """Build the periodic '✅ Bot alive' Telegram heartbeat message."""
+    uptime_str = format_uptime_fn(runtime) if format_uptime_fn else "—"
+    cycles     = runtime.get("successful_cycles", 0)
+    crashes    = runtime.get("total_crashes", 0)
+
+    # Signals sent
+    signals_sent = "—"
+    try:
+        with open(os.path.join(TRADES_DIR, "signal_history.json")) as fh:
+            sh = json.load(fh)
+        signals_sent = str(len(sh) if isinstance(sh, list) else sh.get("total", "—"))
+    except Exception:
+        pass
+
+    # Optimizer status
+    optimizer_str = "No data"
+    try:
+        with open(os.path.join(TRADES_DIR, "best_params.json")) as fh:
+            bp = json.load(fh)
+        auto = bp.get("auto_apply", False)
+        ran  = str(bp.get("ran_at", "?"))[:10]
+        optimizer_str = f"ran={ran}  auto={'✅' if auto else '❌'}"
+    except Exception:
+        pass
+
+    # Session filter
+    session_str = "—"
+    try:
+        with open(os.path.join(TRADES_DIR, "last_cycle.json")) as fh:
+            lc = json.load(fh)
+        session_str = lc.get("session", lc.get("current_session", "—")) or "—"
+    except Exception:
+        pass
+
+    # Market regime
+    regime_str = "—"
+    try:
+        with open(os.path.join(TRADES_DIR, "risk_advanced.json")) as fh:
+            adv = json.load(fh)
+        r = adv.get("regime", "")
+        v = adv.get("volatility", "")
+        regime_str = f"{r}" + (f" / {v}" if v else "")
+    except Exception:
+        pass
+
+    # Bot control state
+    ctrl_str = "running"
+    try:
+        with open(os.path.join(TRADES_DIR, "bot_control.json")) as fh:
+            ctrl = json.load(fh)
+        ctrl_str = ctrl.get("command", "running")
+    except Exception:
+        pass
+
+    return (
+        f"✅ BOT ALIVE — XAU/USD\n"
+        f"──────────────────────────────────────\n\n"
+        f"⏱ Uptime:      {uptime_str}\n"
+        f"🔁 Ciclos OK:  {cycles}\n"
+        f"💥 Crashes:    {crashes}\n"
+        f"📤 Señales:    {signals_sent}\n\n"
+        f"── Contexto ──────────────────────────\n"
+        f"🌐 Régimen:    {regime_str}\n"
+        f"🕐 Sesión:     {session_str}\n"
+        f"🎛 Control:    {ctrl_str}\n"
+        f"🤖 Optimizer:  {optimizer_str}\n\n"
+        f"⏰ {_now_str()}"
+    )
 
 
 # ── Cycle runner ───────────────────────────────────────────────────────────────
@@ -594,6 +670,9 @@ def main():
 
     _last_cmd = "running"
 
+    # Telegram heartbeat tracking
+    _last_tg_heartbeat: float = 0.0  # epoch seconds of last ✅ Bot alive message
+
     # ──────────────────────────────────────────────────────────────────────────
     # MAIN LOOP
     # ──────────────────────────────────────────────────────────────────────────
@@ -629,7 +708,19 @@ def main():
             except Exception as _e:
                 print(f"[WATCHDOG] Heartbeat error: {_e}")
 
-        # 4. Read control command
+        # 4a. Periodic Telegram heartbeat ("✅ Bot alive")
+        if HEARTBEAT_TG_INTERVAL > 0 and send_message_fn:
+            _now_ts = time.time()
+            if _now_ts - _last_tg_heartbeat >= HEARTBEAT_TG_INTERVAL:
+                try:
+                    msg = _build_tg_heartbeat(runtime, format_uptime)
+                    send_message_fn(msg)
+                    _last_tg_heartbeat = _now_ts
+                    print(f"[WATCHDOG] TG heartbeat sent at {_now_str()}")
+                except Exception as _he:
+                    print(f"[WATCHDOG] TG heartbeat failed (non-fatal): {_he}")
+
+        # 4b. Read control command
         try:
             ctrl = load_control_fn()
             cmd  = ctrl.get("command", "running")

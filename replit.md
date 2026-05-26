@@ -6,7 +6,7 @@ A fully automated XAUUSD (Gold) signal analysis and trading bot with a live Reac
 
 - `artifacts/dashboard: web` — React dashboard (port 23183), shows live bot status at `/`
 - `artifacts/api-server: API Server` — TypeScript API server (port 8080), bridges Python state files to the dashboard
-- `XAU Bot (Python)` — Python trading bot (start manually: `cd python-app && python main.py`)
+- `XAU Bot (Python)` — Supervisor + watchdog (start via Replit workflow or `cd python-app && python supervisor.py`)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas
 
@@ -56,7 +56,9 @@ Copy `.env.example` to `.env` and fill in your credentials:
 
 ## Gotchas
 
-- The Python bot runs via `cd python-app && python main.py` — always cd into python-app first
+- The Python bot runs via `cd python-app && python supervisor.py` — supervisor spawns watchdog.py, watchdog runs main.py
+- `supervisor.py` is the Replit workflow entry point; it restarts the watchdog on crashes with exponential backoff
+- Never run main.py directly in production — always go through supervisor.py
 - The API server routes read JSON from `../../python-app/trades/` relative to the server CWD
 - MT5 integration only works on Windows with MetaTrader 5 installed — runs in simulation mode elsewhere
 - Always run `pnpm install` after adding new npm dependencies

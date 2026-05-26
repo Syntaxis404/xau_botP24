@@ -47,7 +47,7 @@ from typing import Any
 import requests
 
 from config import TOKEN, CHAT_ID, TRADES_DIR
-from telegram_bot import send_message
+from telegram_bot import send_message, send_with_keyboard, answer_callback_query
 from user_profile import (
     load_profile, update_capital, update_risk_profile,
     register_chat_id, get_personalized_sizing,
@@ -56,6 +56,49 @@ from user_profile import (
 
 # ── State file (offset tracking) ─────────────────────────────────────────────
 _CMD_STATE_FILE = os.path.join(TRADES_DIR, "telegram_commands_state.json")
+
+# ── Inline control keyboard ───────────────────────────────────────────────────
+_CONTROL_KEYBOARD: list[list[dict]] = [
+    [
+        {"text": "▶ Start",    "callback_data": "cmd_startbot"},
+        {"text": "⏸ Stop",     "callback_data": "cmd_stopbot"},
+        {"text": "🔄 Restart", "callback_data": "cmd_restartbot"},
+    ],
+    [
+        {"text": "❤️ Alive",   "callback_data": "cmd_alive"},
+        {"text": "📊 Stats",   "callback_data": "cmd_stats"},
+        {"text": "📋 Status",  "callback_data": "cmd_status"},
+    ],
+]
+
+
+def _send_with_controls(text: str) -> None:
+    """Send a message with the standard control keyboard attached."""
+    try:
+        send_with_keyboard(text, _CONTROL_KEYBOARD)
+    except Exception as exc:
+        print(f"[TelegramCmd] send_with_controls failed: {exc}")
+        try:
+            send_message(text)
+        except Exception:
+            pass
+
+
+def _write_supervisor_cmd(command: str) -> None:
+    """Write a command for the supervisor process (start_bot / stop_bot / restart_bot)."""
+    cmd_file = os.path.join(TRADES_DIR, "supervisor_command.json")
+    tmp = cmd_file + ".tmp"
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(cmd_file)), exist_ok=True)
+        with open(tmp, "w") as fh:
+            json.dump({
+                "command":      command,
+                "source":       "telegram",
+                "requested_at": _now(),
+            }, fh, indent=2)
+        os.replace(tmp, cmd_file)
+    except Exception as exc:
+        print(f"[TelegramCmd] Failed to write supervisor command: {exc}")
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -113,18 +156,21 @@ def _parse_command(text: str) -> tuple[str, list[str]]:
 # ── Command handlers ──────────────────────────────────────────────────────────
 
 def _handle_start(_args: list[str]) -> None:
-    _reply(
+    _send_with_controls(
         "🤖 XAUUSD Institutional Signal Assistant\n"
         "─────────────────────────────────────────\n\n"
-        "Hola 👋 Soy tu asistente de señales institucionales para XAU/USD.\n\n"
-        "Te envío alertas de trading de alta calidad y puedes personalizar "
-        "tu perfil de riesgo directamente desde aquí.\n\n"
-        "📋 Comandos disponibles:\n"
-        "  /status              — Estado del bot y P&L actual\n"
-        "  /signals on|off      — Activar/pausar envío de señales\n"
-        "  /confidence <n>      — Umbral mínimo de confianza (0-100)\n"
-        "  /stats               — Estadísticas de señales enviadas\n"
-        "  /capital <monto>     — Definir tu capital\n"
+        "Hola 👋 Soy tu asistente de señales para XAU/USD.\n\n"
+        "📋 Control del bot:\n"
+        "  /startbot   — Arrancar bot\n"
+        "  /stopbot    — Detener bot\n"
+        "  /restartbot — Reiniciar bot\n"
+        "  /alive      — Estado heartbeat\n"
+        "  /stats      — Estadísticas de señales\n\n"
+        "⚙️ Configuración:\n"
+        "  /status              — Estado completo\n"
+        "  /signals on|off      — Activar/pausar señales\n"
+        "  /confidence <n>      — Umbral de confianza\n"
+        "  /capital <monto>     — Tu capital\n"
         "  /risk <nivel>        — Perfil de riesgo\n"
         "  /help                — Referencia completa\n\n"
         f"⏰ {_now()}"
@@ -584,6 +630,186 @@ def _handle_stats(args: list[str]) -> None:
         )
 
 
+# ── Bot control command handlers ───────────────────────────────────────────────
+
+def _handle_startbot(_args: list[str]) -> None:
+    """Start the trading bot via the supervisor."""
+    # Check current bot state
+    bot_status = "desconocido"
+    try:
+        with open(os.path.join(TRADES_DIR, "runtime_state.json")) as fh:
+            rt = json.load(fh)
+        bot_status = rt.get("status", "desconocido")
+    except Exception:
+        pass
+
+    if bot_status == "running":
+        _send_with_controls(
+            f"ℹ️ EL BOT YA ESTÁ ACTIVO\n\n"
+            f"🤖 Estado: ✅ En ejecución\n"
+            f"⏰ {_now()}\n\n"
+            f"Usa /stopbot para detenerlo o /restartbot para reiniciarlo."
+        )
+        return
+
+    _write_supervisor_cmd("start_bot")
+    _send_with_controls(
+        f"▶️ INICIANDO BOT…\n\n"
+        f"⏰ {_now()}\n"
+        f"✅ Comando enviado al supervisor.\n"
+        f"El watchdog arrancará en unos segundos.\n\n"
+        f"Usa /alive para verificar el estado."
+    )
+
+
+def _handle_stopbot(_args: list[str]) -> None:
+    """Stop the trading bot via the supervisor."""
+    _write_supervisor_cmd("stop_bot")
+    _send_with_controls(
+        f"⏹ DETENIENDO BOT…\n\n"
+        f"⏰ {_now()}\n"
+        f"✅ Comando enviado al supervisor.\n"
+        f"El bot se detendrá limpiamente en segundos.\n\n"
+        f"⚠️ El supervisor NO reiniciará automáticamente.\n"
+        f"Usa /startbot para volver a arrancarlo."
+    )
+
+
+def _handle_restartbot(_args: list[str]) -> None:
+    """Restart the trading bot via the supervisor."""
+    _write_supervisor_cmd("restart_bot")
+    _send_with_controls(
+        f"🔄 REINICIANDO BOT…\n\n"
+        f"⏰ {_now()}\n"
+        f"✅ Comando enviado al supervisor.\n"
+        f"El watchdog se reiniciará en ~5 segundos.\n\n"
+        f"Usa /alive en unos momentos para verificar."
+    )
+
+
+def _handle_alive(_args: list[str]) -> None:
+    """Send a rich heartbeat / alive status message."""
+    # ── Runtime state ─────────────────────────────────────────────────────────
+    status_icon  = "❓"
+    status_label = "Desconocido"
+    uptime_str   = "—"
+    cycles_ok    = "—"
+    crashes      = "—"
+    try:
+        with open(os.path.join(TRADES_DIR, "runtime_state.json")) as fh:
+            rt = json.load(fh)
+        st_map = {
+            "running":  ("✅", "En ejecución"),
+            "paused":   ("⏸", "Pausado"),
+            "stopped":  ("🛑", "Detenido"),
+            "crashed":  ("💥", "Error crítico"),
+            "starting": ("🔄", "Iniciando"),
+        }
+        status_icon, status_label = st_map.get(rt.get("status", ""), ("❓", rt.get("status", "?")))
+        cycles_ok = str(rt.get("successful_cycles", rt.get("restart_count", "—")))
+        crashes   = str(rt.get("total_crashes", 0))
+
+        # Compute uptime from start_timestamp
+        ts = rt.get("start_timestamp")
+        if ts:
+            elapsed = int(time.time() - float(ts))
+            h, rem = divmod(elapsed, 3600)
+            m, s   = divmod(rem, 60)
+            uptime_str = f"{h}h {m}m {s}s"
+    except Exception:
+        pass
+
+    # ── Heartbeat freshness ───────────────────────────────────────────────────
+    heartbeat_age = "—"
+    bot_alive_str = "❓"
+    try:
+        with open(os.path.join(TRADES_DIR, "heartbeat.json")) as fh:
+            hb = json.load(fh)
+        last_ts = hb.get("last_heartbeat_ts") or hb.get("timestamp")
+        if last_ts:
+            age_s = int(time.time() - float(last_ts))
+            heartbeat_age = f"{age_s}s ago"
+            bot_alive_str = "✅ Vivo" if age_s < 120 else "⚠️ Sin pulso"
+        else:
+            bot_alive_str = "✅ Vivo" if hb.get("bot_alive") else "❓"
+    except Exception:
+        pass
+
+    # ── Signals sent ──────────────────────────────────────────────────────────
+    signals_sent = "—"
+    try:
+        from signal_store import get_stats
+        stats = get_stats()
+        total = stats.get("total_sent", 0)
+        winrate = stats.get("winrate")
+        wr_str = f"  (WR {winrate:.0f}%)" if winrate is not None else ""
+        signals_sent = f"{total}{wr_str}"
+    except Exception:
+        pass
+
+    # ── Optimizer status ──────────────────────────────────────────────────────
+    optimizer_str = "Sin datos"
+    try:
+        bp_path = os.path.join(TRADES_DIR, "best_params.json")
+        with open(bp_path) as fh:
+            bp = json.load(fh)
+        rec = bp.get("recommended") or (bp.get("winners") or {}).get("profit_factor")
+        ran = bp.get("ran_at", "?")
+        auto = bp.get("auto_apply", False)
+        pf   = rec.get("profit_factor", 0) if rec else 0
+        optimizer_str = f"PF={pf:.2f}  ran={str(ran)[:10]}  auto={'✅' if auto else '❌'}"
+    except Exception:
+        pass
+
+    # ── Session filter ────────────────────────────────────────────────────────
+    session_str = "—"
+    try:
+        with open(os.path.join(TRADES_DIR, "last_cycle.json")) as fh:
+            lc = json.load(fh)
+        session_str = lc.get("session", lc.get("current_session", "—"))
+        if not session_str:
+            session_str = "—"
+    except Exception:
+        pass
+
+    # ── Market regime ─────────────────────────────────────────────────────────
+    regime_str = "—"
+    try:
+        with open(os.path.join(TRADES_DIR, "risk_advanced.json")) as fh:
+            adv = json.load(fh)
+        r = adv.get("regime", "")
+        v = adv.get("volatility", "")
+        regime_str = f"{r}" + (f" / {v}" if v else "")
+    except Exception:
+        pass
+
+    # ── Bot control state ─────────────────────────────────────────────────────
+    ctrl_str = "running"
+    try:
+        with open(os.path.join(TRADES_DIR, "bot_control.json")) as fh:
+            ctrl = json.load(fh)
+        ctrl_str = ctrl.get("command", "running")
+    except Exception:
+        pass
+
+    _send_with_controls(
+        f"❤️ BOT HEARTBEAT — XAU/USD\n"
+        f"─────────────────────────────────────────\n\n"
+        f"{status_icon} Estado:        {status_label}\n"
+        f"💓 Heartbeat:   {bot_alive_str}  ({heartbeat_age})\n"
+        f"⏱ Uptime:       {uptime_str}\n"
+        f"🔁 Ciclos OK:   {cycles_ok}\n"
+        f"💥 Crashes:     {crashes}\n"
+        f"📤 Señales:     {signals_sent}\n\n"
+        f"── Contexto ────────────────────────────\n"
+        f"🌐 Régimen:     {regime_str}\n"
+        f"🕐 Sesión:      {session_str}\n"
+        f"🎛 Control:     {ctrl_str}\n"
+        f"🤖 Optimizer:   {optimizer_str}\n\n"
+        f"⏰ {_now()}"
+    )
+
+
 # ── Dispatcher ────────────────────────────────────────────────────────────────
 
 _HANDLERS: dict[str, Any] = {
@@ -595,6 +821,21 @@ _HANDLERS: dict[str, Any] = {
     "signals":    _handle_signals,
     "confidence": _handle_confidence,
     "stats":      _handle_stats,
+    # Bot control (new)
+    "startbot":   _handle_startbot,
+    "stopbot":    _handle_stopbot,
+    "restartbot": _handle_restartbot,
+    "alive":      _handle_alive,
+}
+
+# Map inline keyboard callback_data → handler name
+_CALLBACK_MAP: dict[str, str] = {
+    "cmd_startbot":   "startbot",
+    "cmd_stopbot":    "stopbot",
+    "cmd_restartbot": "restartbot",
+    "cmd_alive":      "alive",
+    "cmd_stats":      "stats",
+    "cmd_status":     "status",
 }
 
 
@@ -745,7 +986,38 @@ class TelegramCommandListener:
             if update_id > max_id:
                 max_id = update_id
 
-            # Accept both new and edited messages
+            # ── Handle inline button taps (callback_query) ────────────────────
+            cq = upd.get("callback_query")
+            if cq:
+                cq_id      = cq.get("id", "")
+                cq_data    = cq.get("data", "")
+                cq_chat    = (cq.get("message") or {}).get("chat", {})
+                cq_chat_id = str(cq_chat.get("id", "")) if cq_chat else ""
+
+                # Security: only accept from our chat
+                if cq_chat_id and CHAT_ID and str(cq_chat_id) != str(CHAT_ID):
+                    try:
+                        answer_callback_query(cq_id)
+                    except Exception:
+                        pass
+                    continue
+
+                handler_name = _CALLBACK_MAP.get(cq_data, "")
+                if handler_name:
+                    print(f"[TelegramCmd] callback_query: {cq_data} → /{handler_name}")
+                    try:
+                        answer_callback_query(cq_id)
+                    except Exception:
+                        pass
+                    _dispatch(handler_name, [], cq_chat_id or None)
+                else:
+                    try:
+                        answer_callback_query(cq_id, "Comando no reconocido")
+                    except Exception:
+                        pass
+                continue   # skip message processing for callback_query updates
+
+            # ── Handle text messages ──────────────────────────────────────────
             msg     = upd.get("message") or upd.get("edited_message") or {}
             text    = msg.get("text", "")
             chat    = msg.get("chat", {})

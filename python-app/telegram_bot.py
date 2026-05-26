@@ -52,6 +52,62 @@ def _write_status(connected: bool, alert_type: str = "", error: str = "") -> Non
         print(f"[TELEGRAM] Could not write status file: {e}")
 
 
+def send_with_keyboard(text: str, keyboard: list[list[dict]]) -> dict:
+    """
+    Send a message with an inline keyboard.
+
+    keyboard format (list of rows, each row is a list of buttons):
+        [
+            [{"text": "▶ Start", "callback_data": "cmd_startbot"}, ...],
+            [{"text": "❤️ Alive", "callback_data": "cmd_alive"}, ...],
+        ]
+    """
+    if not TOKEN or not CHAT_ID:
+        _write_status(False, error="Token or Chat ID not configured")
+        return {"ok": False, "error": "credentials_missing"}
+
+    import json as _json
+    url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+    payload = {
+        "chat_id":      CHAT_ID,
+        "text":         text,
+        "reply_markup": _json.dumps({"inline_keyboard": keyboard}),
+    }
+    try:
+        response = requests.post(url, data=payload, timeout=10)
+        data = response.json()
+        if data.get("ok"):
+            _write_status(True, alert_type="KEYBOARD_MESSAGE")
+        else:
+            _write_status(False, error=data.get("description", "API error"))
+        return data
+    except requests.exceptions.Timeout:
+        _write_status(False, error="Request timed out")
+        return {"ok": False, "error": "timeout"}
+    except Exception as e:
+        _write_status(False, error=str(e))
+        return {"ok": False, "error": str(e)}
+
+
+def answer_callback_query(callback_query_id: str, text: str = "") -> dict:
+    """
+    Answer a Telegram callback query (inline button tap).
+    This removes the loading spinner from the button.
+    """
+    if not TOKEN:
+        return {"ok": False, "error": "credentials_missing"}
+    url = f"https://api.telegram.org/bot{TOKEN}/answerCallbackQuery"
+    try:
+        response = requests.post(
+            url,
+            data={"callback_query_id": callback_query_id, "text": text},
+            timeout=10,
+        )
+        return response.json()
+    except Exception:
+        return {"ok": False}
+
+
 def send_message(text: str) -> dict:
     """
     Send a text message to the Telegram chat defined in config.py.
